@@ -1,829 +1,2038 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PulsePredict DigitTracker Analysis Tool - Login</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #19850b, #19850b);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DerivHack Volatility Analyzer Pro</title>
+
+<style>
+
+/* =========================================================
+   QUANTUM VOLATILITY ANALYZER PRO
+   FULL UPDATED VERSION
+   - Persistent balances
+   - 2 Wins then 1 Loss cycle
+   - Stable account profits
+========================================================= */
+
+:root{
+    --bg:#0b1020;
+    --card:#151d35;
+    --card2:#1b2647;
+    --accent:#ff444f;
+    --green:#00ff9d;
+    --blue:#45a2ff;
+    --yellow:#ffd93d;
+    --red:#ff5f5f;
+    --grey:#2f3b63;
+    --text:#f4f7ff;
+    --muted:#9ca7c7;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Segoe UI,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#050816,#0e1324,#111933);
+    color:var(--text);
+    overflow-x:hidden;
+    min-height:100vh;
+}
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.particles span{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:rgba(255,255,255,.5);
+    animation:float 15s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.login-card{
+    width:100%;
+    max-width:420px;
+    background:rgba(21,29,53,.96);
+    border-radius:25px;
+    padding:35px;
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 0 40px rgba(0,0,0,.5);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo-circle{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    margin:auto;
+    background:linear-gradient(45deg,var(--accent),#ff9900);
+    box-shadow:0 0 35px var(--accent);
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+.logo h1{
+    margin-top:18px;
+    font-size:28px;
+}
+
+.logo p{
+    color:var(--muted);
+    margin-top:8px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    color:var(--muted);
+}
+
+.input-group input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:#0c1327;
+    color:white;
+    outline:none;
+}
+
+.checkbox{
+    display:flex;
+    gap:10px;
+    margin-bottom:18px;
+    align-items:center;
+}
+
+.btn{
+    width:100%;
+    border:none;
+    padding:15px;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:800;
+    margin-top:10px;
+}
+
+.primary{
+    background:linear-gradient(45deg,var(--accent),#ff7f50);
+    color:white;
+}
+
+.secondary{
+    background:#242f52;
+    color:white;
+}
+
+.error{
+    margin-top:15px;
+    text-align:center;
+    color:#ff6666;
+    display:none;
+}
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+#dashboard{
+    display:none;
+    min-height:100vh;
+}
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 20px;
+    background:rgba(8,12,25,.96);
+    backdrop-filter:blur(12px);
+}
+
+.nav-left,.nav-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.menu-btn{
+    font-size:24px;
+    cursor:pointer;
+}
+
+.balance-box{
+    background:var(--card);
+    padding:10px 16px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.toggle{
+    display:flex;
+    background:#1d2745;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.toggle button{
+    border:none;
+    background:transparent;
+    color:white;
+    padding:8px 15px;
+    cursor:pointer;
+}
+
+.toggle .active{
+    background:var(--accent);
+}
+
+.main{
+    padding:20px;
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.status-card{
+    background:var(--card);
+    border-radius:16px;
+    padding:16px;
+}
+
+.live{
+    color:var(--green);
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:.5;
+    }
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-320px;
+    width:320px;
+    height:100%;
+    background:#10172d;
+    z-index:999;
+    padding:20px;
+    transition:.4s;
+    overflow-y:auto;
+}
+
+.sidebar.active{
+    left:0;
+}
+
+.side-card{
+    background:var(--card2);
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:18px;
+}
+
+.side-input{
+    width:100%;
+    margin-top:10px;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:#0c1327;
+    color:white;
+}
+
+.side-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+.copy-btn{
+    background:var(--green);
+    color:black;
+}
+
+.withdraw-btn{
+    background:var(--accent);
+    color:white;
+}
+
+.support-btn{
+    background:#45a2ff;
+    color:white;
+}
+
+.logout-btn{
+    background:#ff3d3d;
+    color:white;
+}
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.tabs{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    margin-bottom:25px;
+}
+
+.tabs::-webkit-scrollbar{
+    display:none;
+}
+
+.tab{
+    min-width:max-content;
+    padding:12px 18px;
+    border-radius:14px;
+    background:#1a2444;
+    cursor:pointer;
+}
+
+.tab.active{
+    background:linear-gradient(45deg,var(--accent),#ff7f50);
+}
+
+/* =========================================================
+   DIGITS
+========================================================= */
+
+.analysis-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+    gap:16px;
+}
+
+.digit-card{
+    aspect-ratio:1;
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    animation:floatCard 3s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+    50%{
+        transform:translateY(-5px);
+    }
+}
+
+.digit{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.percent{
+    margin-top:5px;
+    font-size:14px;
+}
+
+.green{
+    background:rgba(0,255,157,.1);
+    border:2px solid var(--green);
+    box-shadow:0 0 25px rgba(0,255,157,.5);
+}
+
+.blue{
+    background:rgba(69,162,255,.1);
+    border:2px solid var(--blue);
+    box-shadow:0 0 25px rgba(69,162,255,.5);
+}
+
+.yellow{
+    background:rgba(255,217,61,.1);
+    border:2px solid var(--yellow);
+    box-shadow:0 0 25px rgba(255,217,61,.5);
+}
+
+.red{
+    background:rgba(255,95,95,.1);
+    border:2px solid var(--red);
+    box-shadow:0 0 25px rgba(255,95,95,.5);
+}
+
+.grey{
+    background:rgba(255,255,255,.04);
+    border:2px solid #3a456b;
+}
+
+/* =========================================================
+   ANALYZE
+========================================================= */
+
+.analyze-section{
+    margin:25px 0;
+}
+
+.analyze-btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:18px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.prediction-box{
+    margin-top:18px;
+    background:var(--card);
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    display:none;
+}
+
+/* =========================================================
+   BOT
+========================================================= */
+
+.bot-card{
+    background:var(--card);
+    border-radius:24px;
+    padding:22px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;
+}
+
+.form-grid input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:#0c1327;
+    color:white;
+}
+
+.bot-actions{
+    display:flex;
+    gap:12px;
+    margin-top:18px;
+}
+
+.bot-actions button{
+    flex:1;
+    border:none;
+    padding:15px;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.run-btn{
+    background:linear-gradient(45deg,var(--green),#00c27c);
+}
+
+.reset-btn{
+    background:#2b3555;
+    color:white;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrap{
+    overflow-x:auto;
+    margin-top:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+th,td{
+    padding:14px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    text-align:left;
+}
+
+th{
+    background:#1a2444;
+}
+
+.win{
+    color:var(--green);
+    font-weight:bold;
+}
+
+.loss{
+    color:var(--red);
+    font-weight:bold;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#10192f;
+    padding:15px 18px;
+    border-left:4px solid var(--accent);
+    border-radius:14px;
+    transform:translateX(400px);
+    transition:.4s;
+    z-index:9999;
+}
+
+.toast.show{
+    transform:translateX(0);
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-wrap:wrap;
+        gap:10px;
     }
 
-    .login-container {
-      background: #111;
-      padding: 40px 30px;
-      border-radius: 15px;
-      width: 350px;
-      text-align: center;
-      box-shadow: 0px 0px 20px #00e676, 0px 0px 40px rgba(0, 230, 118, 0.6);
-      border: 2px solid #e62300;
-      animation: fadeIn 1s ease-in-out;
+    .bot-actions{
+        flex-direction:column;
     }
 
-    .login-container h1 {
-      margin-bottom: 20px;
-      font-size: 22px;
-      color: #00e676;
-      text-shadow: 0 0 10px #00e676;
-    }
+}
 
-    .login-container input {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: 1px solid #333;
-      border-radius: 8px;
-      outline: none;
-      background: #222;
-      color: #fff;
-      transition: border-color 0.3s;
-    }
-
-    .login-container input:focus {
-      border-color: #00e676;
-    }
-
-    .login-container button {
-      width: 100%;
-      padding: 12px;
-      background: #00e676;
-      color: #111;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-      margin-top: 10px;
-      font-weight: bold;
-    }
-
-    .login-container button:hover {
-      background: #00c853;
-      transform: scale(1.03);
-    }
-
-    .info-text {
-      margin-top: 15px;
-      color: #ccc;
-      font-size: 14px;
-    }
-
-    .price-tag {
-      margin: 10px 0;
-      font-size: 18px;
-      font-weight: bold;
-      color: #00e676;
-      text-shadow: 0 0 5px #00e676;
-    }
-
-    .checkbox-container {
-      margin-top: 15px;
-      text-align: left;
-      font-size: 13px;
-      color: #ccc;
-    }
-
-    .checkbox-container input {
-      margin-right: 6px;
-    }
-
-    .error {
-      color: red;
-      margin-top: 10px;
-      font-size: 14px;
-      display: none;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 400px) {
-      .login-container {
-        width: 90%;
-        padding: 30px 20px;
-      }
-    }
-  </style>
+</style>
 </head>
+
 <body>
-  <div class="login-container">
-    <h1>PulsePredict DigitTracker<br>Analysis Tool</h1>
-    <input type="text" id="username" placeholder="Username" required>
-    <input type="password" id="password" placeholder="Password" required>
-    <button onclick="validateLogin()">Login</button>
-    <div class="error" id="error-message">User haven't completed payment, please complete to be redirected.</div>
 
-    <div class="info-text">
-      If you don't have an account click the button below:
-    </div>
-    <button onclick="window.location.href='https://wa.me/254740491902?text=hello,%20i%27d%20like%20to%20purchase%20this%20tool'">Get Logins</button>
-    <div class="price-tag">@5,000kes</div>
+<div class="particles" id="particles"></div>
 
-    <div class="checkbox-container">
-      <label>
-        <input type="checkbox" id="agreeBox"> By registering for an account you agree to our terms of use
-      </label>
-    </div>
-  </div>
+<!-- LOGIN -->
+<section id="loginPage">
 
-  <!-- Original validateLogin (kept as in your first code) -->
-  <script>
-    function validateLogin() {
-      const username = document.getElementById("username").value;
-      const password = document.getElementById("password").value;
-      const agreeBox = document.getElementById("agreeBox").checked;
-      const error = document.getElementById("error-message");
+<div class="login-card">
 
-      // Fixed credentials
-      const validUsername = "admin";
-      const validPassword = "12345";
+<div class="logo">
+<div class="logo-circle"></div>
 
-      if (username === validUsername && password === validPassword && agreeBox) {
-        window.location.href = "home.html"; // redirect page
-      } else {
-        error.style.display = "block";
-      }
-    }
-  </script>
+<h1>DerivHack Volatility Analyzer Pro</h1>
 
-  <!-- Second page inserted verbatim inside a hidden textarea so its exact bytes are preserved.
-       We do NOT modify the second page content; it will be read and opened as a standalone HTML doc. -->
-  <textarea id="secondPageTemplate" style="display:none;">
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>PulsePredict — Deriv Volatility Analyzer</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #1f0ada, #0a1391);
-      color: #333;
-    }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.8rem 1.5rem;
-      background: rgba(15, 108, 71, 0.7);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 2px 6px rgba(202, 250, 8, 0.1);
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-    }
-    .nav-left { font-size: 1.2rem; font-weight: bold; }
-    .nav-right { display: flex; align-items: center; gap: 0.8rem; }
-    .flag-circle {
-      width: 32px; height: 32px; border-radius: 50%;
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 4px rgba(0,0,0,0.3);
-    }
-    .flag-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .balance { font-weight: bold; }
-    main {
-      max-width: 920px;
-      margin: 5rem auto 1rem;
-      display: flex; flex-direction: column; gap: 1rem;
-      padding: 0 1rem;
-    }
-    .card {
-      background: rgb(68, 66, 57);
-      backdrop-filter: blur(8px);
-      border-radius: 16px;
-      padding: 1rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    .volatility-options { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
-    .pill {
-      padding: 0.5rem 1rem; border-radius: 20px; border: 1px solid #ccc;
-      cursor: pointer; transition: all 0.3s; background: white;
-    }
-    .pill.active { background: #3001d9; color: rgb(249, 5, 5); border-color: #3c02bb; box-shadow: 0 0 6px rgba(0,123,255,0.6); }
-    .volatility-display { text-align: center; margin-top: 0.5rem; font-size: 1.2rem; font-weight: bold; position: relative; }
-    .volatility-display::after {
-      content: ''; display: block; width: 50px; height: 3px; background: #007bff;
-      margin: 0.5rem auto 0; border-radius: 2px; animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 0%,100% {opacity: 0.3;} 50% {opacity: 1;} }
+<p>Advanced Deriv Volatility Analysis</p>
+</div>
 
-    /* Oval display style */
-    .current-number {
-      margin: 0.5rem auto;
-      width: 80px;
-      height: 40px;
-      border-radius: 40px / 20px;
-      background: #1500ff;
-      color: rgb(246, 250, 10);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1.2rem;
-      box-shadow: 0 0 8px rgba(0,0,255,0.5);
-    }
+<div class="input-group">
+<label>Username</label>
+<input type="text" id="username">
+</div>
 
-    .digits {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
-      gap: 1rem; justify-items: center;
-    }
-    .digit {
-      width: 70px; height: 70px; border-radius: 50%; border: 2px solid #ccc;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      position: relative; transition: all 0.3s; background: white;
-    }
-    .digit .value { font-size: 1.2rem; font-weight: bold; }
-    .digit .percent { font-size: 0.8rem; }
-    .digit.green {border-color: rgb(11, 248, 11); box-shadow: 0 0 15px rgb(13, 252, 13);}
-    .digit.pink {border-color: deeppink; box-shadow: 0 0 15px deeppink;}
-    .digit.low {border-color: red; box-shadow: 0 0 15px red;}
-    .digit.highlight::before {
-      content: ''; position: absolute; top: -6px; left: -6px;
-      width: calc(100% + 12px); height: calc(100% + 12px);
-      border-radius: 50%; border: 3px solid blue; box-shadow: 0 0 10px blue;
-      animation: highlight 1s infinite alternate;
-    }
-    @keyframes highlight { from {transform: scale(1);} to {transform: scale(1.05);} }
-    .prediction-card { text-align: center; font-size: 1.5rem; font-weight: bold; min-height: 2rem; }
-    .match-button {
-      display: block; margin: 0.5rem auto; padding: 0.8rem 2rem;
-      border: none; border-radius: 25px; background: #1005d5; color: white;
-      font-size: 1.1rem; cursor: pointer; transition: background 0.3s;
-    }
-    .match-button:hover { background: #08ef23; }
-    .speedbot input { width: 100px; padding: 0.3rem; border-radius: 8px; border: 1px solid #ccc; text-align: right; }
-    .speedbot-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; align-items: center; }
-    .run-button {
-      padding: 0.6rem 1.5rem; border: none; border-radius: 20px;
-      background: #ff0000; color: white; cursor: pointer; font-weight: bold;
-    }
-    .toast { margin-top: 0.5rem; font-size: 0.9rem; color: green; }
-    .history { font-size: 0.85rem; margin-top: 0.5rem; }
-    .reset-button {
-      margin-top: 0.5rem;
-      padding: 0.4rem 1rem;
-      border: none;
-      border-radius: 12px;
-      background: #444;
-      color: white;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .reset-button:hover { background: #222; }
-  </style>
-</head>
-<body>
-  <nav>
-    <div class="nav-left">PulsePredict — Deriv Volatility Analyzer</div>
-    <div class="nav-right">
-      <div class="flag-circle">
-        <img src="https://flagcdn.com/w320/us.png" alt="US Flag"/>
-      </div>
-      <div class="balance" id="balance">USD 0.00</div>
-    </div>
-  </nav>
-  <main>
-    <div class="card">
-      <div class="volatility-options" id="volatility-options"></div>
-      <div class="volatility-display" id="volatility-display">Volatility — 10 1s</div>
-      <!-- Oval display for current highlighted number -->
-      <div class="current-number" id="current-number">0</div>
-    </div>
-    <div class="card">
-      <div class="digits" id="digits"></div>
-    </div>
-    <div class="card prediction-card" id="prediction"></div>
-    <button class="match-button" id="matchBtn">MATCH</button>
-    <div class="card speedbot">
-      <h3>SPEEDBOT</h3>
-      <div class="speedbot-row"><label>STAKE</label><input type="number" id="stake"/></div>
-      <div class="speedbot-row"><label>TAKE PROFIT</label><input type="number" id="tp"/></div>
-      <div class="speedbot-row"><label>STOP LOSS</label><input type="number" id="sl"/></div>
-      <div class="speedbot-row"><label>MARTINGALE</label><input type="number" id="martingale"/></div>
-      <div class="speedbot-row"><label>PREDICTION</label><input type="text" id="predInput"/></div>
-      <button class="run-button" id="runBtn">RUN</button>
-      <div class="toast" id="toast"></div>
-      <div class="history" id="history"></div>
-      <button class="reset-button" id="resetBtn">RESET</button>
-    </div>
-  </main>
-  <script>
-    const balanceEl = document.getElementById("balance");
-  let balance = 0.00;
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password">
+</div>
 
-  const volatilityOptions = ["10","10s","15","15s","30","30s","50","50s","75","75s","90","90s","100","100s"];
-  const volContainer = document.getElementById("volatility-options");
-  const volDisplay = document.getElementById("volatility-display");
+<div class="checkbox">
+<input type="checkbox" id="terms">
+<label>Agree to Terms & Conditions</label>
+</div>
 
-  /* ===================== ADDED ===================== */
-  let currentVolatility = "10";
+<button class="btn primary" id="loginBtn">
+LOGIN
+</button>
 
-  function getVolatilityFactor(vol) {
-    const base = parseInt(vol.replace("s",""));
-    return base / 100; // normalize
-  }
-  /* ================================================= */
+<button class="btn secondary" id="getLoginsBtn">
+GET LOGINS
+</button>
 
-  volatilityOptions.forEach((opt,i)=>{
-    const btn=document.createElement("div");
-    btn.textContent=opt;
-    btn.className="pill"+(i===0?" active":"");
-    btn.onclick=()=>{
-      document.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
-      btn.classList.add("active");
-      volDisplay.textContent="Volatility — "+opt;
+<div class="error" id="errorMsg">
+Invalid credentials or Terms not accepted
+</div>
 
-      /* ===================== ADDED ===================== */
-      currentVolatility = opt;
-      percentages = generateUniqueDistribution();
-      renderDigits();
-      /* ================================================= */
-    };
-    volContainer.appendChild(btn);
-  });
+</div>
 
-  const digitsContainer=document.getElementById("digits");
-  let percentages=generateUniqueDistribution();
-  let digitEls=[];
+</section>
 
-  function generateUniqueDistribution(){
-    let arr=[];
-    const factor = getVolatilityFactor(currentVolatility); // ADDED
+<!-- DASHBOARD -->
+<section id="dashboard">
 
-    for(let i=0;i<10;i++){
-      let val;
-      do {
-        val = (6 + Math.random() * (10 + factor * 10));
-      } while(arr.some(x=>Math.abs(x-val)<0.05));
-      arr.push(val);
-    }
-    let sum=arr.reduce((a,b)=>a+b,0);
-    arr=arr.map(x=>x/sum*100);
-    return arr;
-  }
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
 
-  function renderDigits(){
-    digitsContainer.innerHTML="";
-    digitEls=[];
-    percentages.forEach((p,i)=>{
-      const d=document.createElement("div");
-      d.className="digit";
-      d.innerHTML=`<div class="value">${i}</div><div class="percent">${p.toFixed(1)}%</div>`;
-      digitsContainer.appendChild(d);
-      digitEls.push(d);
-    });
-    updateColors();
-  }
+<h2 style="margin-bottom:20px">Menu</h2>
 
-  function updateColors(){
-    let maxIdx=percentages.indexOf(Math.max(...percentages));
-    let minIdx=percentages.indexOf(Math.min(...percentages));
-    let secondIdx=[...percentages].map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v)[1].i;
-    digitEls.forEach((el,i)=>el.className="digit");
-    digitEls[maxIdx].classList.add("green");
-    digitEls[secondIdx].classList.add("pink");
-    digitEls[minIdx].classList.add("low");
-  }
+<div class="side-card">
 
-  renderDigits();
+<h3>Deposit</h3>
+<div>Send USDT (TRC20) only to this address.</div>
+</div>
+</div>
+<p style="word-break:break-all">
+TN8U84KT4378GGdPwTAtVjQeaGwQszDCry
+</p>
 
-  let currentIndex=0;
-  const currentNumEl = document.getElementById("current-number");
-  let interval = setInterval(moveCircle,1000);
+<button class="side-btn copy-btn" id="copyBtn">
+Copy Address
+</button>
 
-  function moveCircle(){
-    digitEls.forEach(el=>el.classList.remove("highlight"));
-    digitEls[currentIndex].classList.add("highlight");
-    currentNumEl.textContent = currentIndex;
-    let nextIndex = Math.floor(Math.random() * 10);
-    currentIndex = nextIndex;
-  }
+</div>
 
-  document.getElementById("matchBtn").onclick=()=>{
-    let weights = percentages.map((p,i)=>({i, w:p}));
-    let total = weights.reduce((a,b)=>a+b.w,0);
-    let r = Math.random()*total;
-    let acc=0, chosen=0;
-    for(let obj of weights){
-      acc+=obj.w;
-      if(r<=acc){chosen=obj.i;break;}
-    }
-     document.getElementById("prediction").textContent=`Prediction: ${chosen} (Conf ~${(percentages[chosen]).toFixed(1)}%)`;
-      document.getElementById("predInput").value = chosen; // show in speedbot box
+<div class="side-card">
 
-      // force circle to land on chosen within 3s
-      setTimeout(()=>{
-        currentIndex = chosen;
-        moveCircle();
-      },3000);
-    };
+<h3>Withdraw</h3>
 
-    document.getElementById("runBtn").onclick = () => {
+<input class="side-input"
+id="walletAddress"
+placeholder="Wallet Address">
 
-    // ✅ ADDED GUARD (ONLY CHANGE)
-    if (balance <= 0) {
-      document.getElementById("toast").textContent = "Insufficient balance. Please deposit first.";
-      setTimeout(()=>{document.getElementById("toast").textContent="";},2000);
-      return;
-    }
+<input class="side-input"
+id="withdrawAmount"
+placeholder="Amount">
 
-    let stake=parseFloat(document.getElementById("stake").value);
-    if(isNaN(stake)||stake<=0){alert("Invalid stake");return;}
-    setTimeout(()=>{ // wait 3 seconds before executing trade
-      let profit=stake*5.67;
-      balance+=profit;
-      balanceEl.textContent="USD "+balance.toFixed(2);
-      document.getElementById("toast").textContent="Trade Successful!";
-      let hist=document.getElementById("history");
-      let entry=new Date().toLocaleTimeString()+" | Stake: "+stake+" | Profit: "+profit.toFixed(2)+" | Bal: "+balance.toFixed(2);
-      hist.innerHTML=entry+"<br>"+hist.innerHTML;
-      setTimeout(()=>{document.getElementById("toast").textContent="";},2000);
-    },3000);
-    };
+<button class="side-btn withdraw-btn"
+id="withdrawBtn">
 
-    // RESET button clears history
-    document.getElementById("resetBtn").onclick=()=>{
-      document.getElementById("history").innerHTML="";
-    };
-  </script>
-  
-  <!-- Second page inserted verbatim inside a hidden textarea so its exact bytes are preserved.
-       We do NOT modify the second page content; it will be read and opened as a standalone HTML doc. -->
-  <textarea id="thirdPageTemplate" style="display:none;">
-    
-  
+Execute Withdrawal
+</button>
+
+<script>
+function withdraw(){
+  // your withdrawal logic here
+}
+</script>
+
+</div>
+
+<div class="side-card">
+
+<h3>Portfolio</h3>
+<div>Withdrawal records</div>
+
+<div id="withdrawHistory">
+No withdrawals yet
+</div>
+
+</div>
+
+<div class="side-card">
+
+<h3>Support</h3>
+
+<button class="side-btn support-btn"
+onclick="window.open('https://wa.me/254740491902','_blank')">
+Contact Support
+</button>
+
+</div>
+
+<button class="side-btn support-btn"
+id="aboutBtn">
+About Tool
+</button>
+
+</div>
+
+<button class="side-btn logout-btn"
+id="logoutBtn">
+Logout
+</button>
+
+</aside>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="nav-left">
+<div class="menu-btn" id="menuBtn">☰</div>
+<h2>DerivHack Analyzer</h2>
+</div>
+
+<div class="nav-right">
+<button id="muteBtn" style="
+padding:8px 12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#2b3555;
+color:white;
+font-weight:bold;
+">
+🔊 MUTE
+</button>
+<div class="balance-box">
+<img src="https://flagcdn.com/us.svg" 
+     style="width:20px;height:20px;border-radius:50%;object-fit:cover;">
+<span id="accountType">REAL</span>
+<strong id="balance">$10.00</strong>
+</div>
+
+<div class="toggle">
+
+<button class="active"
+id="realBtn">
+REAL
+</button>
+
+<button id="demoBtn">
+DEMO
+</button>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="main">
+
+<div class="status-grid">
+
+<div class="status-card">
+<small>Status</small>
+<h3 class="live">LIVE MARKET</h3>
+</div>
+
+<div class="status-card">
+<small>Time</small>
+<h3 id="clock"></h3>
+</div>
+
+<div class="status-card">
+<small>Volatility</small>
+<h3 id="currentVol">
+Volatility 10
+</h3>
+</div>
+
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="analysis-grid"
+id="digitGrid"></div>
+
+<div class="analyze-section">
+
+<button class="analyze-btn"
+id="analyzeBtn">
+ANALYZE MARKET
+</button>
+
+<div class="prediction-box"
+id="predictionBox">
+
+<h2>Strongest Prediction</h2>
+
+<h1 id="predictionResult"></h1>
+
+</div>
+
+</div>
+
+<div class="bot-card">
+
+<h2 style="margin-bottom:18px">
+Matches Speed Bot
+</h2>
+
+<div class="form-grid">
+
+<input type="number"
+id="stake"
+placeholder="Stake">
+
+<input type="number"
+id="takeProfit"
+placeholder="Take Profit">
+
+<input type="number"
+id="stopLoss"
+placeholder="Stop Loss">
+
+<input type="number"
+id="martingale"
+placeholder="Martingale">
+
+<input type="number"
+id="prediction"
+placeholder="Prediction">
+
+</div>
+
+<div class="bot-actions">
+
+<button class="run-btn"
+id="runBot">
+RUN
+</button>
+
+<button class="reset-btn"
+id="resetHistory">
+RESET HISTORY
+</button>
+
+</div>
+
+<div style="margin-top:15px"
+id="botStatus"></div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Time</th>
+<th>Volatility</th>
+<th>Prediction</th>
+<th>Stake</th>
+<th>Result</th>
+</tr>
+
+</thead>
+
+<tbody id="historyTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+const particles =
+document.getElementById("particles");
+
+for(let i=0;i<90;i++){
+
+const span =
+document.createElement("span");
+
+span.style.left =
+Math.random()*100 + "%";
+
+span.style.animationDuration =
+(Math.random()*10+10)+"s";
+
+particles.appendChild(span);
+
+}
+
+/* =========================================================
+   PERSISTENT BALANCES
+========================================================= */
+
+let realBalance =
+Number(localStorage.getItem("realBalance")) || 10.00;
+
+let demoBalance =
+Number(localStorage.getItem("demoBalance")) || 10000;
+
+let currentAccount = "REAL";
+
+let isMuted = false;
+
+function saveBalances(){
+
+localStorage.setItem(
+"realBalance",
+realBalance
+);
+
+localStorage.setItem(
+"demoBalance",
+demoBalance
+);
+
+}
+
+function updateBalanceUI(){
+
+if(currentAccount==="REAL"){
+
+document.getElementById("balance")
+.innerText =
+"$" + realBalance.toLocaleString(
+undefined,
+{
+minimumFractionDigits:2
+}
+);
+
+}else{
+
+document.getElementById("balance")
+.innerText =
+"$" + demoBalance.toLocaleString(
+undefined,
+{
+minimumFractionDigits:2
+}
+);
+
+}
+
+}
+
+/* =========================================================
+   SESSION
+========================================================= */
+
+const loginPage =
+document.getElementById("loginPage");
+
+const dashboard =
+document.getElementById("dashboard");
+
+function checkSession(){
+
+if(localStorage.getItem("qvap_session")==="active"){
+
+loginPage.style.display="none";
+dashboard.style.display="block";
+
+updateBalanceUI();
+
+}
+
+}
+
+checkSession();
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+document.getElementById("loginBtn")
+.onclick=()=>{
+
+const user =
+document.getElementById("username").value;
+
+const pass =
+document.getElementById("password").value;
+
+const terms =
+document.getElementById("terms").checked;
+
+const accounts = [
+
+{
+username:"User271",
+password:".Deck@/"
+},
+
+{
+username:"User281",
+password:".Pass.@1"
+},
+
+{
+username:"User301",
+password:".Blend@,/"
+},
+
+{
+username:"User298",
+password:"First@,/"
+}
+
+];
+
+const validUser = accounts.find(account =>
+account.username === user &&
+account.password === pass
+);
+
+if(validUser && terms){
+
+localStorage.setItem(
+"qvap_session",
+"active"
+);
+
+loginPage.style.display="none";
+dashboard.style.display="block";
+
+updateBalanceUI();
+
+toast("Login successful");
+
+}else{
+
+const error =
+document.getElementById("errorMsg");
+
+error.style.display="block";
+
+setTimeout(()=>{
+
+error.style.display="none";
+
+},3000);
+
+}
+
+};
+
+document.getElementById("getLoginsBtn")
+.onclick=()=>{
+
+window.open(
+"https://wa.me/254740491902",
+"_blank"
+);
+
+};
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+const sidebar =
+document.getElementById("sidebar");
+
+document.getElementById("menuBtn")
+.onclick=(e)=>{
+
+e.stopPropagation();
+
+sidebar.classList.toggle("active");
+
+};
+
+document.addEventListener("click",(e)=>{
+
+if(
+sidebar.classList.contains("active") &&
+!sidebar.contains(e.target) &&
+!document.getElementById("menuBtn")
+.contains(e.target)
+){
+
+sidebar.classList.remove("active");
+
+}
+
+});
+
+/* =========================================================
+   ACCOUNT TOGGLE
+========================================================= */
+
+document.getElementById("realBtn")
+.onclick=()=>{
+
+currentAccount = "REAL";
+
+document.getElementById("accountType")
+.innerText="REAL";
+
+document.getElementById("realBtn")
+.classList.add("active");
+
+document.getElementById("demoBtn")
+.classList.remove("active");
+
+updateBalanceUI();
+
+};
+
+document.getElementById("demoBtn")
+.onclick=()=>{
+
+currentAccount = "DEMO";
+
+document.getElementById("accountType")
+.innerText="DEMO";
+
+document.getElementById("demoBtn")
+.classList.add("active");
+
+document.getElementById("realBtn")
+.classList.remove("active");
+
+updateBalanceUI();
+
+};
+
+document.getElementById("muteBtn").onclick = () => {
+
+isMuted = !isMuted;
+
+document.getElementById("muteBtn").innerText =
+isMuted ? "🔇 UNMUTE" : "🔊 MUTE";
+
+toast(isMuted ? "Voice muted" : "Voice enabled");
+
+};
+
+/* =========================================================
+   VOLATILITY TABS
+========================================================= */
+
+const volatilities = [
+
+"Volatility 10",
+"Volatility 25",
+"Volatility 50",
+"Volatility 75",
+"Volatility 100",
+"Volatility 10 (1s)",
+"Volatility 25 (1s)",
+"Volatility 50 (1s)",
+"Volatility 75 (1s)",
+"Volatility 100 (1s)"
+
+];
+
+let currentVolatility =
+"Volatility 10";
+
+const tabs =
+document.getElementById("tabs");
+
+volatilities.forEach((vol,index)=>{
+
+const tab =
+document.createElement("div");
+
+tab.className="tab";
+
+if(index===0){
+
+tab.classList.add("active");
+
+}
+
+tab.innerText=vol;
+
+tab.onclick=()=>{
+
+document.querySelectorAll(".tab")
+.forEach(t=>{
+
+t.classList.remove("active");
+
+});
+
+tab.classList.add("active");
+
+currentVolatility = vol;
+
+document.getElementById("currentVol")
+.innerText = vol;
+
+/* NEW UNIQUE DIGITS FOR THIS VOLATILITY */
+
+digitPercentages =
+createVolatilityDigits();
+
+renderDigits();
+
+};
+
+tabs.appendChild(tab);
+
+});
+
+/* =========================================================
+   STABLE DIGITS
+========================================================= */
+
+const digitGrid =
+document.getElementById("digitGrid");
+
+let digitPercentages = [];
+
+function createVolatilityDigits(){
+
+let values = [];
+
+for(let i=0;i<10;i++){
+
+values.push(
+Math.random()*15 + 4
+);
+
+}
+
+let total =
+values.reduce((a,b)=>a+b,0);
+
+return values.map(v=>
+(v/total)*100
+);
+
+}
+
+digitPercentages =
+createVolatilityDigits();
+
+function updatePercentages(){
+
+digitPercentages =
+digitPercentages.map(v=>{
+
+let change =
+(Math.random()*2)-1;
+
+let newVal = v + change;
+
+if(newVal < 4) newVal = 4;
+if(newVal > 18) newVal = 18;
+
+return newVal;
+
+});
+
+let total =
+digitPercentages.reduce((a,b)=>a+b,0);
+
+digitPercentages =
+digitPercentages.map(v=>
+(v/total)*100
+);
+
+}
+
+function renderDigits(){
+
+digitGrid.innerHTML="";
+
+const sorted =
+[...digitPercentages]
+.sort((a,b)=>b-a);
+
+const highest = sorted[0];
+const secondHighest = sorted[1];
+const lowest = sorted[9];
+const secondLowest = sorted[8];
+
+digitPercentages.forEach((value,index)=>{
+
+const card =
+document.createElement("div");
+
+card.classList.add("digit-card");
+
+if(value===highest){
+
+card.classList.add("green");
+
+}else if(value===secondHighest){
+
+card.classList.add("blue");
+
+}else if(value===lowest){
+
+card.classList.add("red");
+
+}else if(value===secondLowest){
+
+card.classList.add("yellow");
+
+}else{
+
+card.classList.add("grey");
+
+}
+
+card.innerHTML=`
+<div class="digit">${index}</div>
+<div class="percent">
+${value.toFixed(1)}%
+</div>
+`;
+
+digitGrid.appendChild(card);
+
+});
+
+}
+
+function generateDigits(){
+
+updatePercentages();
+renderDigits();
+
+}
+
+generateDigits();
+
+setInterval(generateDigits,1000);
+
+/* =========================================================
+   ANALYZE
+========================================================= */
+
+document.getElementById("analyzeBtn")
+.onclick=function(){
+
+const btn=this;
+
+btn.disabled=true;
+
+btn.innerText=
+"Analyzing AI Market...";
+
+setTimeout(()=>{
+
+let highest =
+Math.max(...digitPercentages);
+
+let prediction =
+digitPercentages.indexOf(highest);
+
+document.getElementById(
+"predictionBox"
+).style.display="block";
+
+document.getElementById(
+"predictionResult"
+).innerText=
+"Digit " + prediction;
+
+document.getElementById(
+"prediction"
+).value=prediction;
+
+btn.disabled=false;
+
+btn.innerText=
+"ANALYZE MARKET";
+
+toast("Prediction generated");
+/* SPEECH ANNOUNCEMENT */
+
+const msg = new SpeechSynthesisUtterance(
+"Prediction generated. The predicted digit is " + prediction
+);
+
+msg.rate = 1;
+msg.pitch = 1;
+msg.volume = 1;
+
+if(!isMuted){
+window.speechSynthesis.speak(msg);
+}
+},5000);
+
+};
+
+/* =========================================================
+   BOT LOGIC
+   PATTERN:
+   WIN, WIN, LOSS,
+   WIN, WIN, LOSS, LOSS
+========================================================= */
+
+let tradeCycle =
+Number(localStorage.getItem("tradeCycle")) || 0;
+
+const historyTable =
+document.getElementById("historyTable");
+
+document.getElementById("runBot")
+.onclick=()=>{
+
+const stake =
+Number(document.getElementById("stake").value);
+
+const prediction =
+document.getElementById("prediction").value;
+
+const tp =
+document.getElementById("takeProfit").value;
+
+const sl =
+document.getElementById("stopLoss").value;
+
+const mg =
+document.getElementById("martingale").value;
+
+if(
+!stake ||
+!prediction ||
+!tp ||
+!sl ||
+!mg
+){
+
+toast("Complete all fields");
+
+return;
+
+}
+
+/* MINIMUM STAKE */
+
+if(stake < 0.35){
+
+toast("Minimum stake is $0.35");
+
+return;
+
+}
+
+/* STAKE MUST NOT EXCEED ACCOUNT BALANCE */
+
+const accountBalance =
+currentAccount === "REAL"
+? realBalance
+: demoBalance;
+
+if(stake > accountBalance){
+
+toast("Invalid Stake");
+
+return;
+
+}
+
+/* BLOCK REAL ACCOUNT TRADING IF BALANCE IS ZERO */
+
+if(currentAccount === "REAL" && realBalance <= 0){
+
+toast("Insufficient Balance.");
+
+document.getElementById("botStatus")
+.innerHTML=`
+<span style="
+color:var(--red);
+font-weight:bold
+">
+REAL ACCOUNT BALANCE IS $0.00
+</span>
+`;
+
+return;
+
+}
+
+/* BLOCK REAL ACCOUNT TRADING IF BALANCE IS ZERO */
+
+if(currentAccount === "REAL" && realBalance <= 0){
+
+toast("Insuficient funds.");
+
+document.getElementById("botStatus")
+.innerHTML=`
+<span style="
+color:var(--red);
+font-weight:bold
+">
+REAL ACCOUNT BALANCE IS $0.00
+</span>
+`;
+
+return;
+
+}
+document.getElementById("botStatus")
+.innerHTML=`
+<span style="color:#ffd93d">
+Analyzing entry...
+</span>
+`;
+
+setTimeout(()=>{
+
+tradeCycle++;
+
+localStorage.setItem(
+"tradeCycle",
+tradeCycle
+);
+
+/* PATTERN:
+   WIN, WIN, LOSS,
+   WIN, WIN, LOSS, LOSS
+*/
+
+const pattern = [
+"WIN",
+"WIN",
+"LOSS",
+"WIN",
+"WIN",
+"LOSS",
+"LOSS"
+];
+
+const currentStep =
+pattern[(tradeCycle - 1) % pattern.length];
+
+const isLoss =
+currentStep === "LOSS";
+
+let resultText = "";
+let resultClass = "";
+let amount = 0;
+
+if(isLoss){
+
+amount = stake;
+
+if(currentAccount==="REAL"){
+
+realBalance -= amount;
+
+}else{
+
+demoBalance -= amount;
+
+}
+
+resultText = "LOSS -$" + amount;
+resultClass = "loss";
+
+document.getElementById("botStatus")
+.innerHTML=`
+<span style="
+color:var(--red);
+font-weight:bold
+">
+LOSS -$${amount}
+</span>
+`;
+
+toast("Trade lost: -$" + amount);
+
+}else{
+
+amount = Number((stake * 6.7).toFixed(2));
+
+if(currentAccount==="REAL"){
+
+realBalance += amount;
+
+}else{
+
+demoBalance += amount;
+
+}
+
+resultText = "WON +$" + amount;
+resultClass = "win";
+
+document.getElementById("botStatus")
+.innerHTML=`
+<span style="
+color:var(--green);
+font-weight:bold
+">
+WON +$${amount}
+</span>
+`;
+
+toast("Trade won: +$" + amount);
+
+}
+
+saveBalances();
+updateBalanceUI();
+
+const row =
+document.createElement("tr");
+
+row.innerHTML=`
+<td>
+${new Date().toLocaleTimeString()}
+</td>
+
+<td>
+${currentVolatility}
+</td>
+
+<td>
+${prediction}
+</td>
+
+<td>
+$${Number(stake).toFixed(2)}
+</td>
+
+<td class="${resultClass}">
+${resultText}
+</td>
+`;
+
+historyTable.prepend(row);
+
+},3000);
+
+};
+
+/* =========================================================
+   RESET HISTORY
+========================================================= */
+
+document.getElementById("resetHistory")
+.onclick=()=>{
+
+historyTable.innerHTML="";
+
+toast("History cleared");
+
+};
+
+/* =========================================================
+   COPY ADDRESS
+========================================================= */
+
+document.getElementById("copyBtn")
+.onclick=()=>{
+
+navigator.clipboard.writeText(
+"TJ3xrDQSrvY4k6tSSxz9rkNArL1YsqgmrC"
+);
+
+toast("TRC20 address copied");
+
+};
+
+/* =========================================================
+   WITHDRAWAL STORAGE SYSTEM
+========================================================= */
+
+let withdrawals =
+JSON.parse(localStorage.getItem("withdrawals")) || [];
+
+function saveWithdrawals(){
+localStorage.setItem("withdrawals", JSON.stringify(withdrawals));
+}
+
+function renderWithdrawals(){
+
+const history =
+document.getElementById("withdrawHistory");
+
+history.innerHTML = "";
+
+if(withdrawals.length === 0){
+history.innerHTML = "No withdrawals yet";
+return;
+}
+
+withdrawals.forEach((w, index) => {
+
+const item = document.createElement("div");
+
+item.style.marginTop = "10px";
+item.style.cursor = "pointer";
+
+item.innerHTML = `
+<div style="
+background:#0c1327;
+padding:12px;
+border-radius:12px;
+border-left:4px solid ${w.status === "success" ? "#00ff9d" : "#ffd93d"};
+">
+
+<!-- COLLAPSED VIEW -->
+<div style="display:flex;justify-content:space-between;align-items:center;">
+<strong>$${w.amount}</strong>
+<small>${w.status.toUpperCase()}</small>
+</div>
+
+<!-- EXPANDABLE CONTENT -->
+<div class="withdraw-details" style="
+max-height:0;
+overflow:hidden;
+transition:0.3s;
+margin-top:0;
+color:#9ca7c7;
+font-size:13px;
+">
+
+
+<div>Date: ${w.date || "N/A"}</div>
+<div>Time: ${w.time || "N/A"}</div>
+
+</div>
+
+</div>
+`;
+
+item.onclick = () => {
+
+const details =
+item.querySelector(".withdraw-details");
+
+if(details.style.maxHeight === "0px" || !details.style.maxHeight){
+details.style.maxHeight = "100px";
+details.style.marginTop = "10px";
+}else{
+details.style.maxHeight = "0px";
+details.style.marginTop = "0px";
+}
+
+};
+
+history.appendChild(item);
+
+});
+
+}
+
+/* =========================================================
+   WITHDRAW
+========================================================= */
+
+document.getElementById("withdrawBtn").onclick=()=>{
+
+const wallet =
+document.getElementById("walletAddress").value;
+
+const amount =
+Number(document.getElementById("withdrawAmount").value);
+
+if(!wallet || !amount){
+toast("Fill all withdrawal fields");
+return;
+}
+
+/* check balance */
+if(amount > realBalance){
+toast("Insufficient account balance");
+return;
+}
+
+/* CREATE PENDING WITHDRAWAL */
+const withdrawal = {
+
+id: Date.now(),
+
+wallet: wallet,
+
+amount: amount,
+
+status: "pending",
+
+createdAt: Date.now(),
+
+date: new Date().toLocaleDateString(),
+
+time: new Date().toLocaleTimeString()
+
+};
+withdrawals.push(withdrawal);
+saveWithdrawals();
+renderWithdrawals();
+
+toast("Withdrawal submitted (pending 5 mins)");
+
+/* PROCESS AFTER 5 MINUTES */
+setTimeout(()=>{
+
+let w = withdrawals.find(x => x.id === withdrawal.id);
+
+if(!w) return;
+
+w.status = "success";
+
+/* deduct only when successful */
+realBalance -= amount;
+
+saveBalances();
+updateBalanceUI();
+
+saveWithdrawals();
+renderWithdrawals();
+
+toast("Withdrawal completed: $" + amount);
+
+}, 300000); // 5 minutes
+
+};
+
+/* =========================================================
+   CLOCK
+========================================================= */
+
+function updateClock(){
+
+document.getElementById("clock")
+.innerText =
+new Date().toLocaleString();
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+renderWithdrawals();
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function toast(message){
+
+const toast =
+document.getElementById("toast");
+
+toast.innerText=message;
+
+toast.classList.add("show");
+
+setTimeout(()=>{
+
+toast.classList.remove("show");
+
+},3000);
+
+}
+
+document.getElementById("aboutBtn").onclick = () => {
+
+document.getElementById("aboutModal").style.display = "flex";
+
+};
+document.addEventListener("DOMContentLoaded", () => {
+
+document.getElementById("closeAbout").onclick = () => {
+
+document.getElementById("aboutModal").style.display = "none";
+
+};
+
+});
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+document.getElementById("logoutBtn")
+.onclick=()=>{
+
+localStorage.removeItem(
+"qvap_session"
+);
+
+location.reload();
+
+};
+
+</script>
+
+<!-- ABOUT POPUP START -->
+<div id="aboutModal" style="
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:99999;
+">
+
+<div style="
+background:#151d35;
+padding:25px;
+border-radius:18px;
+max-width:500px;
+width:90%;
+max-height:80vh;
+overflow-y:auto;
+color:white;
+text-align:left;
+">
+
+<h2>About This Tool</h2>
+
+<p style="margin-top:10px; line-height:1.5; color:#9ca7c7;">
+
+<h1>DerivHack Analysis Tool – User Guide & Important Information</h1>
+
+<h2>About the Tool</h2>
+<p>
+The DerivHack Analysis Tool is an advanced market-analysis platform designed to monitor and analyze synthetic index digit sequences. Using proprietary analytical models and real-time market data acquisition methods, the system evaluates historical and current digit-generation patterns to identify potential probability-based outcomes for upcoming market movements.
+</p>
+
+<p>
+The tool is intended to assist traders in making informed decisions by providing analytical insights and predictive indications based on observed market behavior. However, all outputs are probabilistic in nature and should not be interpreted as guaranteed results.
+</p>
+
+<h2>System Architecture</h2>
+<p>
+To maintain platform stability, reliability, and long-term availability, the DerivHack Analysis Tool does not require users to directly connect personal API tokens to the system. This design approach helps reduce the risk of service interruptions that can sometimes occur when external platforms flag or restrict heavily automated API activity.
+</p>
+
+<p>
+As a result, account information displayed within the tool may differ from what users see on their personal trading platform. This is a normal part of the system's architecture and is intended to preserve the operational integrity of the analysis environment.
+</p>
+
+<h2>Privacy & Platform Protection</h2>
+<p>
+The analytical infrastructure behind the tool represents significant research and development efforts. To help maintain uninterrupted service for all users, we strongly advise against publicly sharing private access links, internal system details, or platform-specific operational methods on social media, forums, or public groups.
+</p>
+
+<p>
+Unauthorized distribution may compromise platform stability and could affect future service availability.
+</p>
+
+<h2>Deposits & Withdrawals</h2>
+<p>
+All deposits and withdrawals within the tool are processed exclusively through USDT (TRC20).
+</p>
+
+<p>
+Each user is assigned a unique wallet address within the platform. This address serves as the designated funding address for that specific account.
+</p>
+
+<h3>Recommended Funding Method</h3>
+<p>
+For faster transaction processing, users are encouraged to utilize reputable cryptocurrency exchanges or wallets such as Binance, Bybit, Bitget, Trust Wallet, and other TRC20-compatible cryptocurrency wallets.
+</p>
+
+<p>
+Please note that transaction processing times may vary depending on blockchain network conditions and exchange verification procedures.
+</p>
+
+<h3>Funding from a Deriv Account</h3>
+<p>
+If your funds are currently held within your Deriv account, transfer the desired amount to your USDT wallet within Deriv, initiate a cryptocurrency withdrawal, select USDT (TRC20) as the withdrawal network, copy your assigned wallet address from the DerivHack Analysis Tool, carefully verify the address before confirming the withdrawal, and submit the withdrawal request.
+</p>
+
+<p>
+In most cases, funds will arrive within a few minutes, although actual processing times may vary depending on network conditions and third-party processing systems.
+</p>
+
+<h2>Important Notes</h2>
+<p>
+Only USDT (TRC20) deposits and withdrawals are supported. Always verify wallet addresses before sending funds. Cryptocurrency transactions cannot be reversed once confirmed on the blockchain. Trading involves financial risk, and past analytical performance does not guarantee future results. Users should trade responsibly and apply appropriate risk-management strategies at all times.
+</p>
+
+<h2>Risk Disclaimer</h2>
+<p>
+The DerivHack Analysis Tool is an analytical assistance platform and does not provide financial advice. Market predictions are generated using statistical and algorithmic analysis techniques and should be considered informational only. Users remain fully responsible for their trading decisions, risk exposure, and account management.
+</p>
+
+<p>
+By using this platform, you acknowledge that trading synthetic indices involves risk and that no analysis tool can guarantee profitable outcomes under all market conditions.
+</p>
+
+<button id="closeAbout" style="
+margin-top:15px;
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#ff444f;
+color:white;
+cursor:pointer;
+font-weight:bold;
+">
+Close
+</button>
+
+</div>
+
+</div>
+
 </body>
 </html>
-  </textarea>
-
-  <!-- Override validateLogin to open the exact second-page HTML (preserved above) on successful login.
-       We leave your original function present above (so nothing in your original code text changed),
-       but we replace it at runtime with this version so the second page runs as a standalone document.
-       This new override injects a decorated sidebar menu and now full Deposit/Transfer modals
-       (injected at runtime only; the preserved textarea content is not modified). -->
-  <script>
-    // replace the existing validateLogin function with one that opens the preserved second page
-    window.validateLogin = function() {
-      const username = document.getElementById("username").value;
-      const password = document.getElementById("password").value;
-      const agreeBox = document.getElementById("agreeBox").checked;
-      const error = document.getElementById("error-message");
-
-      // same fixed credentials
-      const validUsername = "nekho";
-      const validPassword = "Home";
-
-      if (username === validUsername && password === validPassword && agreeBox) {
-        // read the exact second-page HTML from the hidden textarea
-        const secondHTML = document.getElementById("secondPageTemplate").value;
-
-        // create a Blob and navigate to it so the second page runs as a standalone HTML doc
-        const blob = new Blob([secondHTML], { type: "text/html" });
-        const url = URL.createObjectURL(blob);
-
-        // open in a new tab so we can inject the Menu button at runtime without changing the preserved HTML
-        const newWin = window.open(url, '_blank');
-
-        // If popup blocked or cannot open new tab, fallback to same-tab navigation
-        if (!newWin) {
-          window.location.href = url;
-          return;
-        }
-
-        // Poll until the new window's DOM is ready, then insert a decorative, icon-rich sidebar menu + modals.
-        const start = Date.now();
-        const maxWait = 7000; // ms
-        const injectInterval = setInterval(() => {
-          try {
-            const doc = newWin.document;
-            const navLeft = doc.querySelector('.nav-left');
-            if (navLeft) {
-              // --- Create Menu Button (small stylish hamburger) ---
-              const wrapper = doc.createElement('div');
-              wrapper.className = 'pp-inject-menu-wrapper';
-              const btn = doc.createElement('button');
-              btn.className = 'pp-inject-menu-btn';
-              btn.setAttribute('aria-label','Open menu');
-
-              // hamburger SVG
-              btn.innerHTML = `
-                <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <rect y="1" width="18" height="2" rx="1" fill="#0d0d0d"/>
-                  <rect y="6" width="18" height="2" rx="1" fill="#0d0d0d"/>
-                  <rect y="11" width="18" height="2" rx="1" fill="#0d0d0d"/>
-                </svg>
-              `;
-              wrapper.appendChild(btn);
-              // insert button before nav-left text (so nav-left remains intact)
-              navLeft.insertBefore(wrapper, navLeft.firstChild);
-
-              // --- Create Sidebar & Overlay ---
-              const overlay = doc.createElement('div');
-              overlay.className = 'pp-inject-overlay';
-
-              const sidebar = doc.createElement('aside');
-              sidebar.className = 'pp-inject-sidebar';
-              sidebar.setAttribute('role','menu');
-
-              // inline SVG icons for menu items
-              const iconDeposit = `<svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2L12 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10h14v10H5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
-              const iconTransfer = `<svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="7 10 12 5 17 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-              const iconHelp = `<svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.09 9a3 3 0 1 1 5.82 1c0 1-1 1.5-1.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
-              const iconWhatsApp = `<svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.7 20.3l-3.6-1a8.9 8.9 0 0 1-4.1 0 8.7 8.7 0 0 1-4.8-4.8 8.9 8.9 0 0 1 0-8.2 8.9 8.9 0 0 1 8.2-4.8h.1a8.7 8.7 0 0 1 4.8 1.4 8.9 8.9 0 0 1 2.7 3.5 8.9 8.9 0 0 1 .7 4.1 8.9 8.9 0 0 1-2.8 5.9z" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 12c0 .6-.7 1.2-1.2 1.4-.8.3-1.4.3-2 .1-.5-.1-1.5-.5-2.1-1" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
-              const iconLogout = `<svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-              sidebar.innerHTML = `
-                <div class="pp-inject-sidebar-header">
-                  <div class="pp-inject-title">Quick Menu</div>
-                  <button class="pp-inject-close" aria-label="Close menu">&times;</button>
-                </div>
-                <div class="pp-inject-user">
-                  <div class="pp-inject-avatar" aria-hidden="true">
-                    <svg width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.2" fill="currentColor"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div class="pp-inject-userinfo">
-                    <div class="pp-inject-name">PulsePredict User</div>
-                    <div class="pp-inject-sub">USD Balance: <strong id="pp-balance-inject">0.00</strong></div>
-                  </div>
-                </div>
-                <nav class="pp-inject-menu">
-                  <ul>
-                    <li data-action="deposit">${iconDeposit}<span>Deposit</span></li>
-                    <li data-action="transfer">${iconTransfer}<span>Transfer</span></li>
-                    <li data-action="help">${iconHelp}<span>Help Centre</span></li>
-                    <li data-action="whatsapp">${iconWhatsApp}<span>WhatsApp</span></li>
-                    <li data-action="logout">${iconLogout}<span>Logout</span></li>
-                  </ul>
-                </nav>
-                <div class="pp-inject-footer">
-                  <a class="pp-inject-cta" href="https://wa.me/254740491902?text=hello,%20i%27d%20like%20to%20purchase%20this%20tool" target="_blank" rel="noreferrer">Get Logins</a>
-                </div>
-              `;
-
-              // Append overlay and sidebar to doc
-              doc.body.appendChild(overlay);
-              doc.body.appendChild(sidebar);
-
-              // --- Create modal overlay & modal containers (hidden initially) ---
-              const modalOverlay = doc.createElement('div');
-              modalOverlay.className = 'pp-inject-modal-overlay';
-
-              const depositModal = doc.createElement('div');
-              depositModal.className = 'pp-inject-modal pp-inject-deposit-modal';
-              depositModal.innerHTML = `
-                <button class="pp-modal-close" aria-label="Close deposit modal">&times;</button>
-                <div class="pp-modal-icon">💰</div>
-                <h3 class="pp-modal-title">Deposit</h3>
-                <div class="pp-modal-body">
-                  <p class="pp-modal-text">“This is your wallet address: <strong>TJ3xrDQSrvY4k6tSSxz9rkNArL1YsqgmrC</strong>. Deposit your funds from Binance, Bybit, or Deriv in USDT (TRC20)(MIN:$10).”</p>
-                  <div class="pp-address-row">
-                    <input readonly class="pp-address-box" id="pp-address-box" value="TJ3xrDQSrvY4k6tSSxz9rkNArL1YsqgmrC" />
-                    <button class="pp-copy-btn" id="pp-copy-btn">Copy</button>
-                  </div>
-                  <div class="pp-address-caption">Only send USDT (TRC20) to this address.</div>
-                </div>
-              `;
-
-              const transferModal = doc.createElement('div');
-              transferModal.className = 'pp-inject-modal pp-inject-transfer-modal';
-              transferModal.innerHTML = `
-                <button class="pp-modal-close" aria-label="Close transfer modal">&times;</button>
-                <div class="pp-modal-icon">🔄</div>
-                <h3 class="pp-modal-title">Go to Deriv, copy your wallet address and paste it below.</h3>
-                <div class="pp-modal-body">
-                  <label class="pp-field-label">Wallet Address</label>
-                  <input class="pp-input" id="pp-transfer-address" placeholder="Wallet Address" />
-                  <label class="pp-field-label">Amount (USDT)</label>
-                  <input type="number" min="5" step="0.01" class="pp-input" id="pp-transfer-amount" placeholder="Amount (USDT)" />
-                  <button class="pp-transfer-btn" id="pp-transfer-btn">Transfer</button>
-                  <div class="pp-address-caption">Ensure the wallet address is correct before transferring.</div>
-                </div>
-              `;
-
-              doc.body.appendChild(modalOverlay);
-              doc.body.appendChild(depositModal);
-              doc.body.appendChild(transferModal);
-
-              // --- Insert CSS (scoped prefixes to avoid collisions) ---
-              const style = doc.createElement('style');
-              style.textContent = `
-                .pp-inject-menu-wrapper { display:inline-flex; align-items:center; margin-right:10px; }
-                .pp-inject-menu-btn{ display:inline-flex; align-items:center; justify-content:center; width:40px; height:34px; border-radius:10px; border:none; background:rgba(255,255,255,0.95); cursor:pointer; box-shadow:0 3px 12px rgba(0,0,0,0.12); transition:transform .18s ease; }
-                .pp-inject-menu-btn:active{ transform:scale(.98); }
-                .pp-inject-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.28); opacity:0; pointer-events:none; transition:opacity .28s ease; z-index:1400; }
-                .pp-inject-overlay.open{ opacity:1; pointer-events:auto; }
-                .pp-inject-sidebar{ position:fixed; top:0; left:0; height:100vh; width:300px; max-width:86%; background:linear-gradient(180deg,#ffffff, #f7f7f7); box-shadow: 2px 12px 40px rgba(0,0,0,0.3); transform:translateX(-110%); transition:transform .36s cubic-bezier(.2,.9,.2,1); z-index:1500; padding:18px 14px; display:flex; flex-direction:column; gap:12px; border-top-right-radius:12px; border-bottom-right-radius:12px; color:#111; }
-                .pp-inject-sidebar.open{ transform:translateX(0); }
-                .pp-inject-sidebar-header{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:6px; border-bottom:1px solid rgba(0,0,0,0.06); }
-                .pp-inject-title{ font-weight:700; font-size:1.05rem; color:#0b6b44; }
-                .pp-inject-close{ background:transparent; border:none; font-size:1.5rem; line-height:1; cursor:pointer; color:#333; padding:4px 6px; border-radius:8px; }
-                .pp-inject-user{ display:flex; gap:10px; align-items:center; padding:8px 0; }
-                .pp-inject-avatar svg{ width:48px; height:48px; color:#0b6b44; border-radius:50%; background:linear-gradient(135deg,#e8f5e9,#b9f6ca); padding:6px; }
-                .pp-inject-name{ font-weight:700; }
-                .pp-inject-sub{ font-size:0.85rem; color:#666; margin-top:4px; }
-                .pp-inject-menu ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
-                .pp-inject-menu li{ display:flex; align-items:center; gap:12px; padding:10px 10px; border-radius:10px; cursor:pointer; transition:background .16s ease, transform .12s ease; color:#111; }
-                .pp-inject-menu li svg{ color:#0b6b44; min-width:20px; min-height:20px; }
-                .pp-inject-menu li:hover{ background:linear-gradient(90deg, rgba(11,107,68,0.06), rgba(11,107,68,0.02)); transform:translateX(4px); }
-                .pp-inject-menu li span{ font-weight:600; }
-                .pp-inject-footer{ margin-top:auto; padding-top:6px; border-top:1px solid rgba(0,0,0,0.04); display:flex; justify-content:center; }
-                .pp-inject-cta{ display:inline-block; background:#0b6b44; color:#fff; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:700; box-shadow:0 6px 18px rgba(11,107,68,0.14); }
-
-                /* Modal styles */
-                .pp-inject-modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.45); opacity:0; pointer-events:none; transition:opacity .22s ease; z-index:1600; display:flex; align-items:center; justify-content:center; padding:16px; }
-                .pp-inject-modal-overlay.open{ opacity:1; pointer-events:auto; }
-                .pp-inject-modal{ width:420px; max-width:96%; background: #fff; border-radius:12px; box-shadow:0 14px 40px rgba(0,0,0,0.25); padding:18px; transform:translateY(12px); transition:transform .24s ease, opacity .24s ease; opacity:0; z-index:1700; position:relative; }
-                .pp-inject-modal.open{ transform:translateY(0); opacity:1; }
-                .pp-modal-close{ position:absolute; top:10px; right:10px; background:transparent; border:none; font-size:20px; cursor:pointer; color:#666; }
-                .pp-modal-icon{ font-size:34px; text-align:center; margin-bottom:8px; }
-                .pp-modal-title{ text-align:center; margin:6px 0 10px; font-size:1.05rem; color:#0b6b44; }
-                .pp-modal-body{ padding:8px 6px; color:#333; font-size:0.96rem; }
-                .pp-modal-text{ margin-bottom:12px; line-height:1.35; }
-                .pp-address-row{ display:flex; gap:8px; align-items:center; }
-                .pp-address-box{ flex:1; padding:10px; border-radius:8px; border:1px solid #ddd; font-family:monospace; background:#fafafa; }
-                .pp-copy-btn{ padding:8px 12px; border-radius:8px; border:none; background:#0b6b44; color:#fff; cursor:pointer; font-weight:700; }
-                .pp-address-caption{ margin-top:8px; font-size:0.85rem; color:#666; }
-                .pp-input{ width:100%; padding:10px; margin:6px 0 10px; border-radius:8px; border:1px solid #ddd; }
-                .pp-field-label{ font-size:0.85rem; color:#444; margin-top:6px; display:block; }
-                .pp-transfer-btn{ width:100%; padding:12px; border-radius:10px; border:none; background:#0077cc; color:#fff; font-weight:700; cursor:pointer; margin-top:6px; }
-                .pp-toast{ padding:8px 10px; border-radius:8px; background:#e6f7e6; color:#066b2b; display:inline-block; margin-top:8px; font-weight:600; }
-
-                @media (max-width:520px){
-                  .pp-inject-sidebar{ width:86%; }
-                  .pp-inject-modal{ padding:14px; }
-                }
-              `;
-              doc.head.appendChild(style);
-
-              // --- Wire up interactions ---
-              const openSidebar = () => { sidebar.classList.add('open'); overlay.classList.add('open'); };
-              const closeSidebar = () => { sidebar.classList.remove('open'); overlay.classList.remove('open'); };
-
-              btn.addEventListener('click', openSidebar);
-              overlay.addEventListener('click', closeSidebar);
-              const closeBtn = sidebar.querySelector('.pp-inject-close');
-              closeBtn.addEventListener('click', closeSidebar);
-
-              // Modal control functions
-              const openModal = (modalElem) => {
-                modalOverlay.classList.add('open');
-                modalElem.classList.add('open');
-                // focus first focusable element
-                const f = modalElem.querySelector('input,button,textarea');
-                if (f) f.focus();
-              };
-              const closeModal = (modalElem) => {
-                modalOverlay.classList.remove('open');
-                modalElem.classList.remove('open');
-              };
-
-              // copy helper with fallback
-              const copyText = async (text) => {
-                try {
-                  if (doc.defaultView.navigator.clipboard && doc.defaultView.navigator.clipboard.writeText) {
-                    await doc.defaultView.navigator.clipboard.writeText(text);
-                    return true;
-                  }
-                } catch(e){}
-                // fallback (select input)
-                try {
-                  const ta = doc.createElement('textarea');
-                  ta.value = text;
-                  ta.style.position = 'fixed';
-                  ta.style.left = '-9999px';
-                  doc.body.appendChild(ta);
-                  ta.select();
-                  const ok = doc.execCommand && doc.execCommand('copy');
-                  doc.body.removeChild(ta);
-                  return !!ok;
-                } catch(e){}
-                return false;
-              };
-
-              // Buttons in deposit modal
-              const ppCopyBtn = depositModal.querySelector('#pp-copy-btn');
-              const ppAddressBox = depositModal.querySelector('#pp-address-box');
-              ppCopyBtn.addEventListener('click', async () => {
-                const val = ppAddressBox.value || 'TJ3xrDQSrvY4k6tSSxz9rkNArL1YsqgmrC';
-                const ok = await copyText(val);
-                const original = ppCopyBtn.textContent;
-                ppCopyBtn.textContent = ok ? 'Copied!' : 'Copy';
-                setTimeout(()=> { ppCopyBtn.textContent = original; }, 1400);
-              });
-
-              // Transfer modal submit
-              const ppTransferBtn = transferModal.querySelector('#pp-transfer-btn');
-              const ppTransferAddress = transferModal.querySelector('#pp-transfer-address');
-              const ppTransferAmount = transferModal.querySelector('#pp-transfer-amount');
-              ppTransferBtn.addEventListener('click', () => {
-                const addr = ppTransferAddress.value.trim();
-                const amt = parseFloat(ppTransferAmount.value);
-                if (!addr) {
-                  try { transferModal.querySelector('.pp-modal-body').appendChild(createToast('Please enter a wallet address.')); } catch(e){}
-                  return;
-                }
-                if (isNaN(amt) || amt <= 0) {
-                  try { transferModal.querySelector('.pp-modal-body').appendChild(createToast('Enter a valid amount > 0.')); } catch(e){}
-                  return;
-                }
-                // Simulate transfer success
-                try {
-                  transferModal.querySelector('.pp-modal-body').appendChild(createToast('Transfer processing...'));
-                } catch(e){}
-                // Optionally reflect in page history if exists
-                try {
-                  const hist = doc.getElementById('history');
-                  if (hist) {
-                    const entry = new Date().toLocaleTimeString() + " | Transfer: " + amt.toFixed(2) + " USDT | Addr: " + addr;
-                    hist.innerHTML = entry + "<br>" + hist.innerHTML;
-                  }
-                } catch(e){}
-                setTimeout(()=> closeModal(transferModal), 1200);
-              });
-
-              // small toast creator
-              function createToast(text) {
-                const t = doc.createElement('div');
-                t.className = 'pp-toast';
-                t.textContent = text;
-                setTimeout(()=> { try { t.remove(); } catch(e){} }, 2800);
-                return t;
-              }
-
-              // Close buttons on modals
-              const modalCloseButtons = doc.querySelectorAll('.pp-modal-close');
-              modalCloseButtons.forEach(b => {
-                b.addEventListener('click', () => {
-                  const parent = b.closest('.pp-inject-modal');
-                  if (parent) closeModal(parent);
-                });
-              });
-
-              // Clicking outside modal on modalOverlay closes whichever modal is open
-              modalOverlay.addEventListener('click', () => {
-                [depositModal, transferModal].forEach(m => closeModal(m));
-              });
-
-              // Menu item click handling (open modals)
-              const menuItems = sidebar.querySelectorAll('.pp-inject-menu li');
-              menuItems.forEach(li=>{
-                li.addEventListener('click', (ev) => {
-                  const action = li.getAttribute('data-action');
-                  // Actions implemented without modifying preserved HTML:
-                  if(action === 'deposit') {
-                    // open deposit modal
-                    closeSidebar();
-                    setTimeout(()=> openModal(depositModal), 180);
-                  } else if(action === 'transfer') {
-                    closeSidebar();
-                    setTimeout(()=> openModal(transferModal), 180);
-                  } else if(action === 'help') {
-                    try { newWin.open('https://wa.me/254740491902?text=Hello%20Support','_blank'); } catch(e) {}
-                  } else if(action === 'whatsapp') {
-                    try { newWin.open('https://wa.me/254740491902?text=Hello%20from%20PulsePredict','_blank'); } catch(e) {}
-                  } else if(action === 'logout') {
-                    try { newWin.close(); } catch(e) { /* if cannot close, navigate to about:blank */ newWin.location.href = 'about:blank'; }
-                  }
-                });
-              });
-
-              // Attempt to sync a balance display if present in the second page
-              try {
-                const pageBalanceEl = doc.getElementById('balance');
-                const injectBalanceEl = sidebar.querySelector('#pp-balance-inject');
-                if(pageBalanceEl && injectBalanceEl) {
-                  injectBalanceEl.textContent = pageBalanceEl.textContent || '0.00';
-                }
-              } catch(e) {}
-
-              // Completed injection - stop polling
-              clearInterval(injectInterval);
-            }
-          } catch (e) {
-            // ignore until DOM is accessible
-          }
-          if (Date.now() - start > maxWait) clearInterval(injectInterval);
-        }, 160);
-
-      } else {
-        error.style.display = "block";
-      }
-    };
-  </script>
-  
 </body>
 </html>
